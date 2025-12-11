@@ -6,6 +6,87 @@ Start the application using:
 
 ```bash
 go run .
+```
 
+### Making a request to GET albums
+
+```bash
 curl http://localhost:8000/albums
+```
 
+```JSON
+[
+  {
+      "id": "1",
+      "title": "Appetite for Destruction",
+      "artist": "Guns N' Roses",
+      "price": 36.99
+  },
+  {
+      "id": "2",
+      "title": "Ten",
+      "artist": "Pearl Jam",
+      "price": 29.99
+  },
+  {
+      "id": "3",
+      "title": "London Calling",
+      "artist": "The Clash",
+      "price": 16.99
+  }
+]
+```
+
+### Making a request to POST albums
+
+```bash
+curl http://localhost:8000/albums \
+    --include \
+    --header "Content-Type: application/json" \
+    --request "POST" \
+    --data '{"id": "4","title": "2112","artist": "Rush","price": 49.99}'
+```
+
+```JSON
+{
+    "id": "4",
+    "title": "2112",
+    "artist": "Rush",
+    "price": 49.99
+}
+```
+
+Check to see if the new albums has been added to the albums slice
+
+```bash
+curl http://localhost:8000/albums
+```
+
+```JSON
+[
+  {
+      "id": "1",
+      "title": "Appetite for Destruction",
+      "artist": "Guns N' Roses",
+      "price": 36.99
+  },
+  {
+      "id": "2",
+      "title": "Ten",
+      "artist": "Pearl Jam",
+      "price": 29.99
+  },
+  {
+      "id": "3",
+      "title": "London Calling",
+      "artist": "The Clash",
+      "price": 16.99
+  },
+  {
+    "id": "4",
+    "title": "2112",
+    "artist": "Rush",
+    "price": 49.99
+  }
+]
+```
