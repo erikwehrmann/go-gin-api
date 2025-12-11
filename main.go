@@ -25,6 +25,7 @@ var albums = []album{
 func main() {
 	router := gin.Default()
 	router.GET("/albums", getAlbums)
+	router.GET("/albums/:id", getAlbumByID)
 	router.POST("/albums", postAlbums)
 
 	router.Run("localhost:8000")
@@ -47,4 +48,18 @@ func postAlbums(c *gin.Context) {
 	// Add new album to slice
 	albums = append(albums, newAlbum)
 	c.IndentedJSON(http.StatusCreated, newAlbum)
+}
+
+// Get an albums from the slice by its id and return it
+func getAlbumByID(c *gin.Context) {
+	id := c.Param("id")
+
+	// Looping through albums to get the one with the matchign id
+	for _, a := range albums {
+		if a.ID == id {
+			c.IndentedJSON(http.StatusOK, a)
+			return
+		}
+	}
+	c.IndentedJSON(http.StatusNotFound, gin.H{"message": "album not found"})
 }

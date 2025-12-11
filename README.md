@@ -90,3 +90,30 @@ curl http://localhost:8000/albums
   }
 ]
 ```
+
+### Making a request to GET album
+
+```bash
+curl http://localhost:8000/albums/1
+```
+
+```JSON
+{
+  "id": "2",
+  "title": "Ten",
+  "artist": "Pearl Jam",
+  "price": 29.99
+}
+```
+
+Will return error message if none is found
+
+```bash
+curl http://localhost:8000/albums/999
+```
+
+```JSON
+{
+  "message": "album not found"
+}
+```
