@@ -1,4 +1,5 @@
 # go-gin-api
+This project is a simple API I created to learn how to use the gin api routing and basic JSON reponses for a go API. It is not connected to database and the data is seeded by a local variable and store in said variable, meaning when you restart the service it will return to its default state. This is also ran on localhost using port 8000.
 
 ### Running the Service
 
